@@ -13,7 +13,7 @@ export const schematicTextProps = z.object({
   fontSize: z.number().default(1),
   anchor: z
     .union([fivePointAnchor.describe("legacy"), ninePointAnchor])
-    .default("center"),
+    .prefault("center"),
   color: z.string().default("#000000"),
   schRotation: rotation.default(0),
 })

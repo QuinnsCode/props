@@ -87,7 +87,7 @@ export const manufacturingSurfacePlacementShape = {
   yOffsetFromSurfaceCenter: offsetFromCenter.optional(),
   distanceFromSurfaceTopEdge: distanceFromEdge.optional(),
   distanceFromSurfaceBottomEdge: distanceFromEdge.optional(),
-  anchorAlignment: ninePointAnchor.default("center"),
+  anchorAlignment: ninePointAnchor.prefault("center"),
   rotationOnSurface: rotation.optional(),
 }
 

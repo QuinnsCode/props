@@ -55,7 +55,7 @@ const nonnegativeFanoutMargin = distance.refine((value) => value >= 0, {
 })
 
 export const breakoutProps = subcircuitGroupProps.extend({
-  autorouter: autorouterProp.default("fanout"),
+  autorouter: autorouterProp.prefault("fanout"),
   pcbTracePaths: z.array(fanoutTracePath).optional(),
   padding: distance.optional(),
   paddingLeft: distance.optional(),

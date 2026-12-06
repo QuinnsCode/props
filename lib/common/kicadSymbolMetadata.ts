@@ -88,16 +88,9 @@ const kicadSymbolPropertiesSchema = z
   })
   .catchall(kicadSymbolProperty.optional())
 
-// Name the schema type so consumers retain the named properties without
-// expanding the catchall throughout generated package declarations.
-interface KicadSymbolPropertiesSchema
-  extends z.ZodObject<
-    typeof kicadSymbolPropertiesSchema.shape,
-    "strip",
-    z.ZodOptional<typeof kicadSymbolProperty>,
-    z.output<typeof kicadSymbolPropertiesSchema>,
-    KicadSymbolProperties
-  > {}
+// Zod 4 infers the named properties alongside the catchall, so the schema's
+// own type keeps both in generated package declarations.
+type KicadSymbolPropertiesSchema = typeof kicadSymbolPropertiesSchema
 
 export { type KicadSymbolPropertiesSchema }
 

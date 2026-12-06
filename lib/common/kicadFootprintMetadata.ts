@@ -81,16 +81,9 @@ const kicadFootprintPropertiesSchema = z
   })
   .catchall(kicadProperty.optional())
 
-// Name the schema type so consumers retain the named properties without
-// expanding the catchall throughout generated package declarations.
-interface KicadFootprintPropertiesSchema
-  extends z.ZodObject<
-    typeof kicadFootprintPropertiesSchema.shape,
-    "strip",
-    z.ZodOptional<typeof kicadProperty>,
-    z.output<typeof kicadFootprintPropertiesSchema>,
-    KicadFootprintProperties
-  > {}
+// Zod 4 infers the named properties alongside the catchall, so the schema's
+// own type keeps both in generated package declarations.
+type KicadFootprintPropertiesSchema = typeof kicadFootprintPropertiesSchema
 
 export { type KicadFootprintPropertiesSchema }
 

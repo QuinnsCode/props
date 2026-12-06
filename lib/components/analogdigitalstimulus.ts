@@ -44,10 +44,16 @@ export const analogDigitalStimulusProps = z
             .string()
             .regex(/^[01]+$/)
             .max(MAX_TRANSMITTED_BITS),
+          // A rest tuple keeps the inferred [0 | 1, ...(0 | 1)[]]; zod 4's
+          // .nonempty() infers a plain array.
           z
-            .array(z.union([z.literal(0), z.literal(1)]))
-            .nonempty()
-            .max(MAX_TRANSMITTED_BITS),
+            .tuple(
+              [z.union([z.literal(0), z.literal(1)])],
+              z.union([z.literal(0), z.literal(1)]),
+            )
+            .refine((bits) => bits.length <= MAX_TRANSMITTED_BITS, {
+              message: `Too many bits: at most ${MAX_TRANSMITTED_BITS}`,
+            }),
         ]),
         repeat: z.boolean(),
       })

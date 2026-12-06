@@ -27,10 +27,17 @@ const nonemptyUrl = url.refine((value) => value.trim().length > 0, {
   message: "imageUrl cannot be empty",
 })
 
-const positiveDistance = (fieldName: "width" | "height") =>
-  distance.refine((value) => Number.isFinite(value) && value > 0, {
-    message: `${fieldName} must be a positive finite distance`,
-  })
+// Zod 4's z.number() rejects Infinity itself ("Invalid input"), so check for a
+// finite number first to keep this field's own message.
+const positiveDistance = (fieldName: "width" | "height") => {
+  const message = `${fieldName} must be a positive finite distance`
+  return z
+    .custom<string | number>(
+      (value) => typeof value !== "number" || Number.isFinite(value),
+      { message },
+    )
+    .pipe(distance.refine((value) => value > 0, { message }))
+}
 
 export const schematicGraphicProps = z
   .object({

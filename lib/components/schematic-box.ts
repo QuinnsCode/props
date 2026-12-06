@@ -36,7 +36,7 @@ export const schematicBoxProps = z
     paddingBottom: distance.optional(),
 
     title: z.string().optional(),
-    titleAlignment: ninePointAnchor.default("top_left"),
+    titleAlignment: ninePointAnchor.prefault("top_left"),
     titleColor: z.string().optional(),
     titleFontSize: distance.optional(),
     titleInside: z.boolean().default(false),

@@ -36,9 +36,9 @@ const connectionTarget = z
   .or(z.array(z.string()).readonly())
   .or(z.array(z.string()))
 
-const connectionsProp = z.record(diodeConnectionKeys, connectionTarget)
+const connectionsProp = z.partialRecord(diodeConnectionKeys, connectionTarget)
 
-export const diodePinLabelsProp = z.record(
+export const diodePinLabelsProp = z.partialRecord(
   z.enum(diodePins),
   schematicPinLabel
     .or(z.array(schematicPinLabel).readonly())
@@ -57,7 +57,7 @@ const diodeVariant = z.enum([
 export const diodeProps = commonComponentProps
   .extend({
     connections: connectionsProp.optional(),
-    variant: diodeVariant.optional().default("standard"),
+    variant: diodeVariant.optional().prefault("standard"),
     standard: z.boolean().optional(),
     schottky: z.boolean().optional(),
     zener: z.boolean().optional(),
@@ -85,7 +85,7 @@ export const diodeProps = commonComponentProps
         message: "Exactly one diode variant must be enabled",
         path: [],
       })
-      return z.INVALID
+      return
     }
   })
   .transform((data) => {
