@@ -1,0 +1,46 @@
+{
+  "name": "@tscircuit/props",
+  "version": "0.0.748",
+  "description": "Props for tscircuit builtin component types",
+  "main": "dist/index.js",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tscircuit/props.git"
+  },
+  "keywords": [],
+  "files": [
+    "dist",
+    "lib"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/bun": "^1.2.12",
+    "@types/node": "^20.12.11",
+    "@types/react": "^18.3.2",
+    "ava": "^6.1.3",
+    "bun-match-svg": "^0.0.17",
+    "circuit-json": "github:QuinnsCode/circuit-json#zod-v4-dist",
+    "circuit-to-svg": "^0.0.443",
+    "expect-type": "^1.3.0",
+    "glob": "^11.0.0",
+    "madge": "^8.0.0",
+    "prettier": "^3.3.3",
+    "react": "^18.3.1",
+    "ts-expect": "^1.3.0",
+    "tsup": "^8.0.2",
+    "tsx": "^4.10.2",
+    "typescript": "^5.4.5",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "circuit-json": ">=0.0.455",
+    "react": "*",
+    "zod": "^4.6.6"
+  },
+  "resolutions": {
+    "circuit-json": "github:QuinnsCode/circuit-json#zod-v4-dist"
+  }
+}
