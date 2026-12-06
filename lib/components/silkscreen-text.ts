@@ -5,7 +5,7 @@ import { z } from "zod"
 
 export const silkscreenTextProps = pcbLayoutProps.extend({
   text: z.string(),
-  anchorAlignment: ninePointAnchor.default("center"),
+  anchorAlignment: ninePointAnchor.prefault("center"),
   font: z.enum(["tscircuit2024"]).optional(),
   fontSize: length.optional(),
   /**

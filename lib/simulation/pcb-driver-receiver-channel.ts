@@ -46,7 +46,7 @@ export const pcbDriverReceiverChannelProps = z
     bitRate: signalBitRate.optional(),
     pattern: z.string().trim().min(1).default("prbs7"),
     seed: z.number().int().min(1).optional(),
-    offset: signalTimeOrUi.default("0UI"),
+    offset: signalTimeOrUi.prefault("0UI"),
     driverDisabled: z.boolean().default(false),
   })
   .strict()

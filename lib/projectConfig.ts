@@ -32,6 +32,6 @@ export const projectConfig = platformConfigObject.pick({
   pcbDisabled: true,
   schematicDisabled: true,
   analogSimulationDisabled: true,
-}) as z.ZodType<ProjectConfig>
+}) as z.ZodType<ProjectConfig, ProjectConfig>
 
 expectTypesMatch<ProjectConfig, z.infer<typeof projectConfig>>(true)

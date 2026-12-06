@@ -54,15 +54,17 @@ const cadModelInputObject = cadModelBase
       path: ["model"],
     },
   )
-  .transform(({ model, ...props }) => ({
-    ...props,
-    modelUrl:
-      model === undefined
-        ? props.modelUrl!
-        : /^https?:\/\//i.test(model)
-          ? model
-          : `https://modelcdn.tscircuit.com/jscad_models/${encodeURIComponent(model)}.glb`,
-  }))
+  .transform(
+    ({ model, ...props }): z.input<typeof cadModelObject> => ({
+      ...props,
+      modelUrl:
+        model === undefined
+          ? props.modelUrl!
+          : /^https?:\/\//i.test(model)
+            ? model
+            : `https://modelcdn.tscircuit.com/jscad_models/${encodeURIComponent(model)}.glb`,
+    }),
+  )
   .pipe(cadModelObject)
 
 expectTypesMatch<
